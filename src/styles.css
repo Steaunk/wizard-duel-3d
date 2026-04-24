@@ -1,0 +1,324 @@
+:root {
+  --gold: #f4c86a;
+  --gold-deep: #9a6b24;
+  --ink: #10151d;
+  --glass: rgba(13, 18, 26, 0.72);
+  --glass-strong: rgba(13, 18, 26, 0.88);
+  --line: rgba(244, 200, 106, 0.35);
+  --text: #f6eddb;
+  --muted: #b8ad9f;
+  --red: #d9534f;
+  --blue: #56a3ff;
+  --green: #67d392;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #06090d;
+  color: var(--text);
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+}
+
+button {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(244, 200, 106, 0.2), rgba(154, 107, 36, 0.18));
+  color: var(--text);
+  cursor: pointer;
+  font: 700 0.86rem "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  min-height: 38px;
+  padding: 0 14px;
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    background 160ms ease;
+}
+
+button:hover {
+  border-color: rgba(244, 200, 106, 0.75);
+  transform: translateY(-1px);
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+}
+
+.hud {
+  position: fixed;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+.hud-left {
+  left: clamp(12px, 2vw, 28px);
+  top: clamp(12px, 2vw, 28px);
+  width: min(340px, calc(100vw - 24px));
+}
+
+.hud-right {
+  right: clamp(12px, 2vw, 28px);
+  top: clamp(12px, 2vw, 28px);
+  width: min(300px, calc(100vw - 24px));
+}
+
+.crest,
+.meter-block,
+.duel-card,
+.spell-grid,
+.mode-row,
+.controls {
+  backdrop-filter: blur(18px);
+  background: var(--glass);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.36);
+}
+
+.crest {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+}
+
+.crest-mark {
+  align-items: center;
+  aspect-ratio: 1;
+  background: radial-gradient(circle at 35% 25%, #fff1b8, var(--gold) 46%, var(--gold-deep));
+  color: #211608;
+  display: grid;
+  flex: 0 0 48px;
+  font: 700 0.95rem Copperplate, "Copperplate Gothic Light", Georgia, serif;
+  place-items: center;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-family: Copperplate, "Copperplate Gothic Light", "Palatino Linotype", Georgia, serif;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: 1.18rem;
+  line-height: 1.05;
+}
+
+.crest p,
+.center-message p,
+.controls,
+.subtle {
+  color: var(--muted);
+}
+
+.meter-block,
+.duel-card {
+  margin-top: 10px;
+  padding: 14px;
+}
+
+.meter-label {
+  align-items: center;
+  display: flex;
+  font-size: 0.94rem;
+  justify-content: space-between;
+  margin-bottom: 7px;
+}
+
+.meter-label strong {
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter {
+  background: rgba(255, 255, 255, 0.12);
+  height: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.meter + .meter-label {
+  margin-top: 11px;
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  transform-origin: left center;
+  transition: width 160ms ease;
+  width: 100%;
+}
+
+.health span,
+.enemy span {
+  background: linear-gradient(90deg, #7ee082, #f2c95d, #d94a4a);
+}
+
+.mana span {
+  background: linear-gradient(90deg, #5ee3ff, #56a3ff);
+}
+
+.spell-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10px;
+  padding: 10px;
+}
+
+.spell {
+  background: rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(244, 200, 106, 0.22);
+  min-height: 70px;
+  padding: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.spell b {
+  display: block;
+  font-size: 0.9rem;
+  line-height: 1.05;
+}
+
+.spell small {
+  color: var(--muted);
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.15;
+  margin-top: 4px;
+}
+
+.spell .key {
+  color: var(--gold);
+  font-family: Copperplate, "Copperplate Gothic Light", Georgia, serif;
+  position: absolute;
+  right: 8px;
+  top: 8px;
+}
+
+.spell .cooldown {
+  background: rgba(5, 8, 12, 0.66);
+  inset: auto 0 0;
+  height: 0%;
+  position: absolute;
+  transition: height 100ms linear;
+}
+
+.mode-row {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 10px;
+  padding: 10px;
+}
+
+.controls {
+  bottom: clamp(12px, 2vw, 24px);
+  display: flex;
+  gap: 14px;
+  left: 50%;
+  max-width: calc(100vw - 24px);
+  padding: 9px 12px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.center-message {
+  animation: fade-away 4.4s ease forwards;
+  background: var(--glass-strong);
+  border: 1px solid var(--line);
+  left: 50%;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 18px 22px;
+  pointer-events: none;
+  position: fixed;
+  text-align: center;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+}
+
+.center-message h2 {
+  color: var(--gold);
+  font-size: clamp(1.15rem, 4vw, 1.7rem);
+}
+
+.center-message p {
+  margin-top: 7px;
+}
+
+.center-message.show {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes fade-away {
+  0%,
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .hud-left,
+  .hud-right {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .hud-right {
+    top: auto;
+    bottom: 58px;
+  }
+
+  .spell-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .spell {
+    align-items: center;
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+    min-height: 58px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .spell b {
+    display: inline;
+    font-size: 0.82rem;
+  }
+
+  .spell .key {
+    position: static;
+  }
+
+  .spell small {
+    display: none;
+  }
+
+  .controls {
+    font-size: 0.75rem;
+    gap: 8px;
+  }
+}

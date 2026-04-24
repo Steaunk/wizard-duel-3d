@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wizard Duel</title>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="game-canvas" aria-label="3D wizard duel arena"></canvas>
+
+      <section class="hud hud-left" aria-label="Player status">
+        <div class="crest">
+          <span class="crest-mark">WD</span>
+          <div>
+            <h1>Wizard Duel</h1>
+            <p>Low-poly spell arena</p>
+          </div>
+        </div>
+
+        <div class="meter-block">
+          <div class="meter-label">
+            <span>You</span>
+            <strong id="player-hp-text">100</strong>
+          </div>
+          <div class="meter health"><span id="player-hp-bar"></span></div>
+          <div class="meter-label subtle">
+            <span>Mana</span>
+            <strong id="player-mana-text">100</strong>
+          </div>
+          <div class="meter mana"><span id="player-mana-bar"></span></div>
+        </div>
+
+        <div class="spell-grid" id="spell-grid"></div>
+      </section>
+
+      <section class="hud hud-right" aria-label="Enemy status">
+        <div class="duel-card">
+          <div class="meter-label">
+            <span id="enemy-name">AI Rival</span>
+            <strong id="enemy-hp-text">100</strong>
+          </div>
+          <div class="meter enemy"><span id="enemy-hp-bar"></span></div>
+        </div>
+
+        <div class="mode-row">
+          <button id="mode-toggle" type="button" title="Toggle AI or local PvP mode">AI Rival</button>
+          <button id="restart" type="button" title="Restart duel">Restart</button>
+        </div>
+      </section>
+
+      <section class="hud controls" aria-label="Controls">
+        <span>Move: WASD</span>
+        <span>Cast: 1-4</span>
+        <span>Rival PvP: Arrows + I O P L</span>
+      </section>
+
+      <section class="center-message" id="message" aria-live="polite">
+        <h2>Defeat the rival wizard</h2>
+        <p>Use spells, shields, and blink movement to control the arena.</p>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
